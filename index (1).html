@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progression Outbound Email Library</title>
+<meta name="description" content="Ready-to-use outbound email templates for Progression Infonet solutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#071827; --bg2:#0F2C46; --bg3:#111827; --card:#0d2338; --line:#1d3a57;
+    --navy:#292345; --red:#EA3136; --coral:#ED6A59; --peach:#F8A38C;
+    --text:#E6EDF5; --muted:#93A7BD; --ok:#4ade80; --warn:#fbbf24;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Roboto,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+  h1,h2,h3,h4,.btn,.chip,.tab{font-family:Poppins,system-ui,sans-serif}
+  a{color:var(--peach)}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#071827 0%,rgba(7,24,39,.96) 100%);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .bar{max-width:1440px;margin:0 auto;padding:14px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:240px}
+  .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--coral),var(--red));display:grid;place-items:center;font:700 18px Poppins;color:#fff}
+  .brand h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.2px}
+  .brand p{margin:0;color:var(--muted);font-size:12.5px}
+  .search{flex:1 1 280px;max-width:420px;position:relative}
+  .search input{width:100%;padding:10px 14px 10px 38px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:14px}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.6}
+  select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:14px}
+  .btn{border:1px solid var(--line);background:var(--bg2);color:var(--text);padding:9px 14px;border-radius:10px;font-size:13px;font-weight:500;display:inline-flex;gap:7px;align-items:center;white-space:nowrap;transition:.15s}
+  .btn:hover{border-color:var(--coral);color:#fff}
+  .btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+  .btn.primary:hover{background:var(--red);border-color:var(--red)}
+  .btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+
+  /* Layout */
+  .wrap{max-width:1440px;margin:0 auto;padding:22px 24px 60px;display:grid;grid-template-columns:250px 1fr;gap:26px}
+  nav.side{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}
+  .side h4{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:4px 10px 8px;font-weight:600}
+  .side button{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:9px 12px;border-radius:9px;font-size:14px}
+  .side button:hover{background:var(--bg2)}
+  .side button.active{background:var(--bg2);color:#fff;box-shadow:inset 3px 0 0 var(--coral)}
+  .side .count{color:var(--muted);font-size:12px}
+  .side .hint{margin:18px 10px 0;padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:12.5px}
+  .side .hint b{color:var(--text)}
+
+  .intro{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+  .intro h2{margin:0;font-size:22px;font-weight:600}
+  .intro p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+  .toggles{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+  .switch input{appearance:none;width:34px;height:20px;border-radius:20px;background:var(--line);position:relative;cursor:pointer;transition:.2s;margin:0}
+  .switch input::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+  .switch input:checked{background:var(--coral)}
+  .switch input:checked::after{left:17px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;scroll-margin-top:96px}
+  .card:target{border-color:var(--coral);box-shadow:0 0 0 3px rgba(237,106,89,.25)}
+  .chead{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+  .chead .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .chead h3{margin:0;font-size:16.5px;font-weight:600;line-height:1.3}
+  .chip{display:inline-block;font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;background:rgba(248,163,140,.12);color:var(--peach);white-space:nowrap}
+  .persona{color:var(--muted);font-size:12.5px;margin-top:6px}
+  .persona b{color:var(--text);font-weight:500}
+  .link{background:none;border:0;color:var(--muted);padding:2px;display:inline-flex}
+  .link:hover{color:var(--peach)}
+  .tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+  .tab{background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:500;padding:6px 12px;border-radius:20px}
+  .tab.on{background:var(--coral);border-color:var(--coral);color:#fff}
+
+  .cbody{padding:14px 18px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .label{font:600 11px Poppins;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+  .subjects{display:flex;flex-direction:column;gap:6px}
+  .subj{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:13.5px}
+  .subj input{margin-top:3px;accent-color:var(--coral)}
+  .subj.on{border-color:var(--coral)}
+  .email{background:#f7f9fc;color:#1b2533;border-radius:10px;padding:16px 18px;font-size:14px;line-height:1.6;white-space:pre-wrap;word-wrap:break-word;flex:1}
+  .email .sig{color:#58677a}
+  mark.ph{background:#ffe0d6;color:#a3271b;border-radius:4px;padding:0 3px;font-weight:500}
+  mark.ph.filled{background:#e3f4ea;color:#14532d}
+  .cfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);background:rgba(15,44,70,.45)}
+  .wc{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+  .dot.warn{background:var(--warn)}
+  .actions{display:flex;gap:6px;flex-wrap:wrap}
+
+  .empty{padding:60px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
+
+  /* Drawer */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+  .scrim.open{opacity:1;pointer-events:auto}
+  aside.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg3);border-left:1px solid var(--line);z-index:50;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column}
+  aside.drawer.open{transform:none}
+  .dhead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  .dhead h3{margin:0;font-size:17px;font-weight:600}
+  .dbody{padding:18px 22px;overflow:auto;flex:1}
+  .dbody p.note{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .dbody h4{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--peach);margin:18px 0 10px;font-weight:600}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  .field label code{color:var(--peach);font-size:11.5px}
+  .field input{width:100%;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font-size:14px}
+  .dfoot{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:space-between}
+
+  /* Guide */
+  details.guide{margin:28px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:0 18px}
+  details.guide summary{cursor:pointer;padding:16px 0;font:600 15px Poppins;list-style:none}
+  details.guide summary::-webkit-details-marker{display:none}
+  details.guide summary::before{content:"+ ";color:var(--coral)}
+  details.guide[open] summary::before{content:"– "}
+  .guide ul{margin:0 0 18px;padding-left:20px;color:var(--muted)}
+  .guide li{margin-bottom:6px}
+  .guide li b{color:var(--text)}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#fff;color:#0b1f33;padding:10px 18px;border-radius:10px;font:500 14px Poppins;opacity:0;transition:.2s;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+  footer{max-width:1440px;margin:0 auto;padding:0 24px 30px;color:var(--muted);font-size:12px}
+
+  .menu-btn{display:none}
+  @media (max-width:960px){
+    .wrap{grid-template-columns:1fr}
+    nav.side{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+    nav.side h4,.side .hint{display:none}
+    .side button{width:auto;white-space:nowrap;gap:8px;background:var(--bg2)}
+    .grid{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .bar{padding:12px 14px}.wrap{padding:16px 14px 40px}
+    .chead,.cbody,.cfoot{padding-left:14px;padding-right:14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand">
+      <div class="logo">P</div>
+      <div>
+        <h1>Outbound Email Library</h1>
+        <p>Progression Infonet · Sales &amp; Marketing</p>
+      </div>
+    </div>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search solutions, personas, keywords…" aria-label="Search templates">
+    </div>
+    <select id="aud" aria-label="Filter by audience">
+      <option value="all">All audiences</option>
+    </select>
+    <select id="etype" aria-label="Filter by email type">
+      <option value="all">All email types</option>
+      <option value="Cold intro">Cold intro</option>
+      <option value="Follow-up">Follow-up</option>
+    </select>
+    <button class="btn primary" id="openP">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      Personalise
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Solution categories"></nav>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h2 id="title">All templates</h2>
+        <p id="sub"></p>
+      </div>
+      <div class="toggles">
+        <label class="switch"><input type="checkbox" id="fillT" checked> Fill my details</label>
+        <label class="switch"><input type="checkbox" id="sigT" checked> Add signature</label>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <details class="guide">
+      <summary>How to use these templates well</summary>
+      <ul>
+        <li><b>Personalise the first line.</b> Replace the opening sentence with something specific to the prospect (a recent announcement, expansion, hiring, or a post they wrote) whenever you can.</li>
+        <li><b>Keep it short.</b> Every template is under 150 words (signature excluded). If you add a line, take one out.</li>
+        <li><b>One ask per email.</b> Each template ends with a single, low-effort ask. Don't stack a call, a deck and a case study in one note.</li>
+        <li><b>Sequence:</b> Cold intro → Follow-up after 3–4 working days → <i>Universal: Last touch</i> after another 5–7 days.</li>
+        <li><b>Send timing:</b> Tuesday to Thursday, 9:30–11:30 am or 3–5 pm IST tends to work best for Indian enterprise buyers.</li>
+        <li><b>Check claims before sending.</b> Only use client examples and figures that have been approved for external use. Don't name clients without permission.</li>
+        <li><b>Highlighted text</b> in <mark class="ph">orange</mark> is a placeholder you still need to fill; <mark class="ph filled">green</mark> has been filled from your Personalise settings.</li>
+      </ul>
+    </details>
+  </main>
+</div>
+
+<footer>Internal sales enablement resource · Progression Infonet Pvt. Ltd. · Content based on solutions listed at progression.com. Review before sending.</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Personalise templates">
+  <div class="dhead">
+    <h3>Personalise</h3>
+    <button class="link" id="closeP" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="dbody" id="fields">
+    <p class="note">Fill in what you know. Every template updates instantly. Your details are saved only in this browser on this device.</p>
+  </div>
+  <div class="dfoot">
+    <button class="btn" id="clearProspect">Clear prospect fields</button>
+    <button class="btn primary" id="doneP">Done</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CATEGORIES
+   ========================================================= */
+const CATS = [
+  {id:"cloud",     name:"Cloud"},
+  {id:"managed",   name:"Managed IT"},
+  {id:"modern",    name:"IT Modernization"},
+  {id:"security",  name:"Cybersecurity"},
+  {id:"emerging",  name:"Emerging Technologies"},
+  {id:"portfolio", name:"Service Portfolios"},
+  {id:"ai",        name:"AI Agents"},
+  {id:"neon",      name:"Neon Cloud"},
+  {id:"universal", name:"Universal (any solution)"}
+];
+
+/* =========================================================
+   PLACEHOLDER FIELDS (Personalise drawer)
+   ========================================================= */
+const FIELDS = [
+  {group:"Prospect", key:"FirstName", label:"Prospect first name", ph:"e.g. Rahul"},
+  {group:"Prospect", key:"Company", label:"Prospect company", ph:"e.g. Acme Industries"},
+  {group:"Prospect", key:"Industry", label:"Prospect industry", ph:"e.g. manufacturing"},
+  {group:"Universal templates", key:"Solution", label:"Solution to mention", ph:"e.g. managed SOC services", list:true},
+  {group:"Universal templates", key:"EventName", label:"Event name", ph:"e.g. CIO Summit Mumbai"},
+  {group:"Universal templates", key:"MeetingDate", label:"Meeting date & time", ph:"e.g. Thursday, 15 Jan at 11 am"},
+  {group:"Universal templates", key:"ResourceLink", label:"Resource link", ph:"https://…"},
+  {group:"Your signature", key:"SenderName", label:"Your name", ph:"e.g. Priya Sharma", keep:true},
+  {group:"Your signature", key:"SenderTitle", label:"Your title", ph:"e.g. Account Manager", keep:true},
+  {group:"Your signature", key:"SenderPhone", label:"Your phone", ph:"e.g. +91 98xxx xxxxx", keep:true}
+];
+
+const SIGNATURE = "Best regards,\n{{SenderName}}\n{{SenderTitle}}, Progression Infonet\n{{SenderPhone}} | www.progression.com";
+
+/* =========================================================
+   TEMPLATES
+   aud: CIO/IT Head · CISO/Security · CFO/COO/Business · CTO/Engineering
+   ========================================================= */
+const T = [
+/* ---------------- CLOUD ---------------- */
+{id:"progression-cloud", cat:"cloud", name:"Progression Cloud (Managed Private Cloud)", aud:["CIO/IT Head","CFO/COO/Business"],
+ tags:"private cloud dedicated sap hosting predictable",
+ emails:[
+ {type:"Cold intro", subjects:["Dedicated cloud for {{Company}}, without shared-capacity surprises","A private cloud {{Company}} doesn't have to run itself","Predictable cloud performance for {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Many {{Industry}} teams we speak with like the flexibility of cloud, but not the noisy neighbours, unpredictable bills or the effort of running it themselves.
+
+Progression Cloud is a managed private cloud built on dedicated infrastructure for one business. You get:
+
+• Capacity that isn't shared, so performance stays predictable
+• High-availability clustering, replication and automated failover
+• Compliance-ready architecture in Tier-III+ data centres in India
+• 24x7 monitoring and management under one predictable cost
+
+It is also sized for SAP and other memory-heavy workloads.
+
+Would a 20-minute call next week be useful to see whether a dedicated environment fits {{Company}}'s roadmap?`},
+ {type:"Follow-up", subjects:["Re: Dedicated cloud for {{Company}}","One question on {{Company}}'s cloud costs"],
+ body:`Hi {{FirstName}},
+
+Following up on my earlier note. One question usually tells us whether a private cloud makes sense: is {{Company}} running workloads where performance swings or monthly cloud bills are hard to predict?
+
+If so, we can run a short, no-cost assessment of two or three of those workloads and show how they would size and price on Progression Cloud, including backup and DR.
+
+We have managed enterprise infrastructure for three decades for 600+ clients, so migration is handled end to end.
+
+Is Thursday or Friday better for a quick call?`}
+ ]},
+
+{id:"public-cloud", cat:"cloud", name:"Public Cloud (AWS) Management", aud:["CIO/IT Head","CTO/Engineering","CFO/COO/Business"],
+ tags:"aws public cloud cost optimisation finops governance",
+ emails:[
+ {type:"Cold intro", subjects:["Getting more out of {{Company}}'s cloud spend","Public cloud, managed with discipline"],
+ body:`Hi {{FirstName}},
+
+Public cloud makes it easy to scale, and just as easy for costs and configurations to drift.
+
+As an AWS partner, Progression helps {{Industry}} businesses run public cloud with the same discipline as their data centre:
+
+• Architecture reviews and right-sizing to cut waste
+• Unified governance: central visibility, policy enforcement and compliance
+• 24/7 monitoring and management by cloud-certified engineers
+• Hybrid designs that connect public cloud with private cloud or on-prem
+
+We usually start with a quick review of current usage that flags savings and risk areas.
+
+Would you be open to a 20-minute conversation to see if that review would help {{Company}}?`},
+ {type:"Follow-up", subjects:["Re: {{Company}}'s cloud spend","A quick cloud review for {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Circling back on public cloud management. In first reviews we often find idle or oversized instances and storage nobody owns anymore. Cleaning these up alone can fund the next quarter's projects.
+
+If it helps, we can do a light-touch review of {{Company}}'s cloud account and walk you through the findings: what to right-size, what to automate and where governance gaps exist. There's no obligation to act on it.
+
+Should I send over a couple of time slots?`}
+ ]},
+
+{id:"hosted-erp", cat:"cloud", name:"Hosted ERP & SAP Hosting", aud:["CIO/IT Head","CFO/COO/Business"],
+ tags:"erp sap hana hosting oracle migration 99.99",
+ emails:[
+ {type:"Cold intro", subjects:["Hosting {{Company}}'s ERP without the hardware refresh","ERP hosting with a 99.99% availability SLA"],
+ body:`Hi {{FirstName}},
+
+ERP is usually the one system nobody can afford to have slow or down, yet it often runs on ageing on-prem hardware that is due for a refresh.
+
+Progression hosts and manages ERP and SAP/SAP HANA environments for enterprises in India:
+
+• SAP-ready infrastructure sized for memory, storage and network needs
+• 99.99% SLA-backed availability in Tier-III+ data centres
+• Built-in backup, DR and security, managed 24/7
+• Migration support, including Oracle to HANA moves
+
+Instead of a capex refresh, {{Company}} moves to one predictable operating cost.
+
+Would a short call to compare hosting with your next hardware cycle be worthwhile?`},
+ {type:"Follow-up", subjects:["Re: ERP hosting for {{Company}}","When is {{Company}}'s next ERP refresh?"],
+ body:`Hi {{FirstName}},
+
+Following up on ERP hosting. When is {{Company}}'s next ERP hardware refresh or SAP upgrade due? That is usually the best moment to compare options.
+
+We can prepare a side-by-side of an on-prem refresh versus managed hosting, covering infrastructure, DR and support effort, so your team has numbers to take to finance.
+
+One of our clients went live on HANA after an Oracle migration in record time, and I'm happy to share how that project was planned.
+
+Would a 20-minute call in the next two weeks work?`}
+ ]},
+
+{id:"datacenter", cat:"cloud", name:"Datacenter Solutions (Tier-III+)", aud:["CIO/IT Head"],
+ tags:"data center colocation tier 3 server room rack",
+ emails:[
+ {type:"Cold intro", subjects:["Tier-III+ data centre space for {{Company}}","Moving critical systems out of the server room?"],
+ body:`Hi {{FirstName}},
+
+Running critical systems from an in-office server room means managing power, cooling, physical security and connectivity yourself, along with the risk that comes with it.
+
+Progression offers Tier-III+ data centre solutions built for availability and fault tolerance:
+
+• Redundant power, cooling and network paths
+• Physical security and 24/7 monitoring
+• Options from colocation to fully managed infrastructure
+• A clear path to private cloud or DR when you are ready
+
+{{Company}} keeps control of its systems while we take care of the facility.
+
+Would you be open to a short call about your current setup and growth plans?`},
+ {type:"Follow-up", subjects:["Re: Data centre options for {{Company}}","Three quick questions on {{Company}}'s infrastructure"],
+ body:`Hi {{FirstName}},
+
+Quick follow-up on data centre options. A few questions usually shape the conversation:
+
+• How many racks or servers is {{Company}} running today?
+• Is an office move, expansion or audit coming up?
+• Is DR currently in a separate location?
+
+If you can share a rough picture, we'll come back with a suggested setup and indicative costs. If a site visit is easier, we can arrange one.
+
+Which would work better for you?`}
+ ]},
+
+{id:"cloud-transformation", cat:"cloud", name:"Cloud Transformation & Migration", aud:["CIO/IT Head","CTO/Engineering"],
+ tags:"migration readiness assessment hybrid landing zone",
+ emails:[
+ {type:"Cold intro", subjects:["A phased cloud move for {{Company}}","Planning {{Company}}'s next cloud migration"],
+ body:`Hi {{FirstName}},
+
+Most cloud migrations that stall do so in planning, not execution: unclear dependencies, the wrong landing zone, or no plan for running things afterwards.
+
+Progression's cloud transformation team covers the full lifecycle:
+
+• Readiness assessment and application dependency mapping
+• The right mix of private, public and hybrid cloud
+• Phased migration, with each stage validated before the next
+• Post-migration management, monitoring and cost optimisation
+
+Because we also run cloud and data centre operations, we design migrations around how they will be run.
+
+Is a cloud move on {{Company}}'s agenda this year? I'd welcome 20 minutes to share how we would approach it.`},
+ {type:"Follow-up", subjects:["Re: Cloud migration at {{Company}}","Starting small with cloud at {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Following up on cloud migration. If it helps, we can start small: a readiness assessment of a few applications that shows what moves easily, what needs rework and what should stay put.
+
+You'd get a clear sequence, rough timelines and cost estimates that {{Company}}'s team can use whether or not you work with us.
+
+Shall I share a sample assessment report so you can see the format?`}
+ ]},
+
+/* ---------------- MANAGED IT ---------------- */
+{id:"managed-it", cat:"managed", name:"Managed IT Services", aud:["CIO/IT Head","CFO/COO/Business"],
+ tags:"helpdesk break fix patching sla 24x7 outsourcing",
+ emails:[
+ {type:"Cold intro", subjects:["Taking day-to-day IT off {{Company}}'s plate","Predictable IT support for {{Company}}"],
+ body:`Hi {{FirstName}},
+
+IT teams at growing {{Industry}} companies often spend most of their week on tickets, patches and break-fix work, leaving little time for the projects the business is asking for.
+
+Progression's Managed IT services take on that operational load:
+
+• 24x7 helpdesk and break-fix support
+• Proactive monitoring, automated patching and configuration control
+• End-to-end ownership of upgrades, audits and support across cloud, on-prem and hybrid
+• SLA-backed service at a predictable monthly cost
+
+We've done this for three decades, with 300+ specialists supporting 600+ clients.
+
+Would a short call to understand {{Company}}'s current setup be useful?`},
+ {type:"Follow-up", subjects:["Re: Managed IT for {{Company}}","Which IT area takes most of your team's time?"],
+ body:`Hi {{FirstName}},
+
+Following up on managed IT. Not every company wants to hand over everything, so most of our engagements start with one area: helpdesk, server and network management, or patching and compliance.
+
+If you tell me which area takes most of your team's time today, I'll share how we've handled it for similar {{Industry}} clients and what a scoped engagement looks like.
+
+Would a 15-minute call this week work?`}
+ ]},
+
+{id:"sap-integration", cat:"managed", name:"SAP / SAP HANA Integration", aud:["CIO/IT Head","CFO/COO/Business"],
+ tags:"sap hana integration analytics reporting real-time",
+ emails:[
+ {type:"Cold intro", subjects:["Real-time reporting from {{Company}}'s SAP data","Getting more from SAP HANA at {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Many SAP teams have the data they need, but it sits across systems that don't talk to each other, so reporting is slow and often manual.
+
+Progression helps enterprises connect SAP and SAP HANA environments for faster, real-time analytics:
+
+• Integration of SAP with HANA and surrounding business systems
+• Infrastructure sized and tuned for HANA performance
+• Migration support, including Oracle to HANA
+• Ongoing management by our team, on-prem or in our cloud
+
+The result is quicker reporting and less effort keeping systems in sync.
+
+Is SAP performance or reporting a priority at {{Company}} this year? I'd be glad to set up a short call.`},
+ {type:"Follow-up", subjects:["Re: SAP reporting at {{Company}}","What does your team wait longest for?"],
+ body:`Hi {{FirstName}},
+
+Following up on SAP integration. One question: what does {{Company}}'s finance or operations team wait longest for today? Month-end reports, inventory visibility or something else?
+
+That is usually where integration pays back fastest. If you share the pain point, our SAP team can outline an approach and effort estimate in a short call.
+
+Would next week work?`}
+ ]},
+
+{id:"facility-management", cat:"managed", name:"IT Facility Management Services", aud:["CIO/IT Head","CFO/COO/Business"],
+ tags:"fms on-site resident engineer desktop support locations plants",
+ emails:[
+ {type:"Cold intro", subjects:["On-site IT support across {{Company}}'s locations","Keeping {{Company}}'s offices and plants running"],
+ body:`Hi {{FirstName}},
+
+Keeping on-site IT running across offices and plants takes trained people on the ground, and staffing that in-house is hard to scale.
+
+Progression's Facility Management Services provide skilled resident engineers and on-site support, backed by our central operations team:
+
+• Desktop, network and end-user support at your sites
+• Asset tracking, preventive maintenance and vendor coordination
+• Defined SLAs and regular service reporting
+• Flexible staffing as {{Company}}'s locations grow
+
+Would a short call to understand your current on-site support model be useful?`},
+ {type:"Follow-up", subjects:["Re: On-site IT support for {{Company}}","How is on-site IT handled at {{Company}} today?"],
+ body:`Hi {{FirstName}},
+
+Following up on on-site IT support. How many locations does {{Company}} support today, and is that done by an in-house team, a vendor or a mix?
+
+With that, we can suggest a staffing model and SLA structure, and show what our resident-engineer engagements look like for similar {{Industry}} clients.
+
+Happy to do this over a 15-minute call. Does later this week work?`}
+ ]},
+
+{id:"offshore", cat:"managed", name:"Offshore IT Services", aud:["CIO/IT Head","CFO/COO/Business"],
+ tags:"offshore global delivery india noc follow the sun gcc international",
+ emails:[
+ {type:"Cold intro", subjects:["24x7 IT operations, delivered from India","Extending {{Company}}'s IT team offshore"],
+ body:`Hi {{FirstName}},
+
+Running round-the-clock IT operations with an in-country team alone is expensive, and finding skilled people for night and weekend cover is harder still.
+
+Progression delivers IT services offshore from India through a global delivery model:
+
+• Remote infrastructure, cloud and security operations
+• 24x7 NOC and helpdesk coverage across time zones
+• Certified engineers across HPE, AWS, Nutanix, Fortinet, Zscaler and Veeam technologies
+• Defined SLAs, reporting and governance aligned to your processes
+
+With three decades of experience and 300+ specialists, we extend {{Company}}'s team rather than replace it.
+
+Would a short call to explore this be useful?`},
+ {type:"Follow-up", subjects:["Re: Offshore IT support for {{Company}}","A low-risk pilot for {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Following up on offshore IT support. Most clients start with one function, such as after-hours monitoring or L1/L2 support, and expand once the model is proven.
+
+If you share which area stretches {{Company}}'s team most, I'll outline a pilot scope, transition plan and indicative pricing.
+
+Would a 20-minute call next week work?`}
+ ]},
+
+/* ---------------- IT MODERNIZATION ---------------- */
+{id:"hpc", cat:"modern", name:"High-Performance Compute", aud:["CTO/Engineering","CIO/IT Head"],
+ tags:"hpc compute simulation cae analytics gpu research",
+ emails:[
+ {type:"Cold intro", subjects:["Compute for {{Company}}'s heaviest workloads","When simulations outgrow your servers"],
+ body:`Hi {{FirstName}},
+
+Engineering simulations, analytics and AI workloads tend to outgrow general-purpose servers quickly, leading to long job queues and teams waiting on results.
+
+Progression designs and deploys high-performance compute environments for these workloads:
+
+• Scalable, high-throughput compute on HPE platforms
+• Storage and networking matched to the workload, not just the CPUs
+• On-prem, in our data centres or hybrid
+• Ongoing management, so your team focuses on the work, not the cluster
+
+Is compute capacity a constraint for {{Company}}'s teams today? If so, I'd welcome a 20-minute call to understand your workloads.`},
+ {type:"Follow-up", subjects:["Re: HPC at {{Company}}","Three details to size {{Company}}'s compute needs"],
+ body:`Hi {{FirstName}},
+
+Following up on high-performance compute. To size anything sensibly, we need just three things: the applications you run, typical job sizes and how long jobs take today.
+
+If you share those, our team can propose an architecture with indicative performance gains and costs, and compare buying versus hosting.
+
+Would a quick call next week work?`}
+ ]},
+
+{id:"servers", cat:"modern", name:"Enterprise Server Solutions", aud:["CIO/IT Head"],
+ tags:"hpe server refresh consolidation proliant hardware",
+ emails:[
+ {type:"Cold intro", subjects:["{{Company}}'s next server refresh, planned properly","Ageing servers at {{Company}}?"],
+ body:`Hi {{FirstName}},
+
+Older servers tend to cost more each year in support, power and downtime risk, and refresh decisions often get made under pressure when something fails.
+
+As an HPE partner, Progression helps enterprises plan and run server refreshes:
+
+• Assessment of current utilisation and consolidation opportunities
+• Right-sized HPE server and virtualisation design
+• Deployment, migration and ongoing managed support
+• Phased rollout so production stays up
+
+One client consolidated 350 servers down to 50, improving manageability and reducing infrastructure costs.
+
+Is a refresh on the horizon for {{Company}}? I'd be glad to set up a short call.`},
+ {type:"Follow-up", subjects:["Re: Server refresh at {{Company}}","A free utilisation check for {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Following up on server refresh. We can start with a no-cost utilisation assessment of {{Company}}'s current servers. It usually shows how much could be consolidated and what a right-sized replacement looks like.
+
+You keep the report either way. Should I send over the details of what's involved?`}
+ ]},
+
+{id:"storage", cat:"modern", name:"Scalable Storage Systems", aud:["CIO/IT Head"],
+ tags:"storage san nas capacity tiering high availability",
+ emails:[
+ {type:"Cold intro", subjects:["Storage that keeps up with {{Company}}'s data","Running out of storage again?"],
+ body:`Hi {{FirstName}},
+
+Data grows faster than budgets, and storage bought for today often becomes tomorrow's bottleneck, especially for databases, file shares and backups.
+
+Progression designs flexible, highly available storage for growing enterprises:
+
+• Scalable primary storage for performance-critical applications
+• Redundant designs with no single point of failure
+• Tiering between fast and cost-efficient storage
+• Integration with backup, DR and cloud, managed by our team
+
+We work with HPE and Nutanix platforms and size to your actual workload, not a catalogue spec.
+
+Is storage capacity or performance a concern at {{Company}} right now? A short call would help us understand.`},
+ {type:"Follow-up", subjects:["Re: Storage at {{Company}}","A quick storage review for {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Following up on storage. A quick capacity and performance review usually answers three questions: how fast you're growing, where the bottlenecks are and what can be tiered or archived.
+
+If useful, our team can run that review for {{Company}} and share recommendations in a short session. Would next week suit?`}
+ ]},
+
+{id:"virtualization", cat:"modern", name:"Virtualization", aud:["CIO/IT Head"],
+ tags:"virtualisation hypervisor nutanix hci vdi licensing",
+ emails:[
+ {type:"Cold intro", subjects:["Rethinking virtualisation at {{Company}}","Simplifying {{Company}}'s virtual infrastructure"],
+ body:`Hi {{FirstName}},
+
+With licensing changes and ageing hypervisor estates, many IT teams are reviewing their virtualisation platforms this year.
+
+Progression helps enterprises design, migrate and manage server, desktop and network virtualisation:
+
+• Assessment of your current platform, licensing and utilisation
+• Options including Nutanix hyperconverged infrastructure
+• Phased migrations with minimal downtime
+• Ongoing management and optimisation
+
+The aim is fewer moving parts, better use of hardware and a platform your team can run easily.
+
+Is {{Company}} reviewing its virtualisation platform? If so, I'd welcome a 20-minute call.`},
+ {type:"Follow-up", subjects:["Re: Virtualisation at {{Company}}","Before your next licensing renewal"],
+ body:`Hi {{FirstName}},
+
+Following up on virtualisation. If a licensing renewal is coming up at {{Company}}, a side-by-side comparison of staying versus moving is useful to have before negotiations.
+
+We can prepare one based on your current VM count and hardware, covering cost, effort and risk. Shall I share what we'd need to get started?`}
+ ]},
+
+{id:"network", cat:"modern", name:"Integrated Network Solutions", aud:["CIO/IT Head"],
+ tags:"network lan wan sd-wan branch connectivity noc",
+ emails:[
+ {type:"Cold intro", subjects:["A faster, simpler network for {{Company}}","Is {{Company}}'s network ready for hybrid?"],
+ body:`Hi {{FirstName}},
+
+As applications move to the cloud and teams work across offices, plants and home, networks designed for a single site start to show their limits: slow apps, complex branches and security gaps.
+
+Progression designs and manages secure, high-speed networks for hybrid and cloud environments:
+
+• LAN, WAN and SD-WAN design and deployment
+• Secure branch connectivity with Fortinet technologies
+• Integration with cloud, data centre and remote users
+• 24/7 monitoring and management by our NOC
+
+Would a short call to discuss {{Company}}'s network plans be useful?`},
+ {type:"Follow-up", subjects:["Re: Network at {{Company}}","A network health check for {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Following up on networking. A network health check is a practical first step: we review performance, design and security across {{Company}}'s key sites and share a prioritised list of improvements.
+
+Would you like us to schedule one?`}
+ ]},
+
+/* ---------------- CYBERSECURITY ---------------- */
+{id:"soc", cat:"security", name:"Progression SOC (24/7 Managed SOC)", aud:["CISO/Security","CIO/IT Head"],
+ tags:"soc mdr threat detection incident response monitoring",
+ emails:[
+ {type:"Cold intro", subjects:["24/7 threat monitoring for {{Company}}","Who watches {{Company}}'s security alerts at 2 am?"],
+ body:`Hi {{FirstName}},
+
+Most security teams have more alerts than people to investigate them, and attacks rarely wait for office hours.
+
+Progression SOC gives {{Company}} 24/7 threat detection and incident response, delivered by AI-augmented, certified security analysts:
+
+• Round-the-clock monitoring across cloud, network and endpoints
+• Investigation and response, not just alert forwarding
+• Works with your existing SIEM and security tools
+• Continuous reporting that supports audits and compliance
+
+The security head at one of our pharma clients says phishing and ransomware attempts are now caught before they reach the business.
+
+Would a 20-minute call on how this would work for {{Company}} be useful?`},
+ {type:"Follow-up", subjects:["Re: 24/7 monitoring for {{Company}}","How are after-hours incidents handled at {{Company}}?"],
+ body:`Hi {{FirstName}},
+
+Following up on SOC services. A useful first step is a short review of what {{Company}} monitors today, what's missing and how quickly incidents are picked up outside working hours.
+
+We'll share the findings and a suggested coverage model, whether in-house, co-managed or fully managed. Would you be open to that?`}
+ ]},
+
+{id:"network-security", cat:"security", name:"Network Security (NGFW & NOC/SOC)", aud:["CISO/Security","CIO/IT Head"],
+ tags:"firewall fortinet ngfw network security hardening",
+ emails:[
+ {type:"Cold intro", subjects:["Securing {{Company}}'s network edge","Firewalls are only as good as how they're managed"],
+ body:`Hi {{FirstName}},
+
+Firewalls and network security tools are often deployed well and then left alone: rules pile up, firmware falls behind and visibility fades.
+
+Progression secures and manages enterprise networks by combining our NOC and SOC teams:
+
+• Next-generation firewall design and deployment with Fortinet
+• Rule reviews, hardening and regular firmware updates
+• Secure SD-WAN and branch protection
+• 24/7 monitoring with threat detection and response
+
+Would you be open to a short call on how {{Company}}'s network security is managed today?`},
+ {type:"Follow-up", subjects:["Re: Network security at {{Company}}","A firewall health check for {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Following up on network security. We can run a firewall health check for {{Company}}: rule-base review, configuration hardening and firmware status, with a clear report of what to fix first.
+
+Would that be useful?`}
+ ]},
+
+{id:"cloud-security", cat:"security", name:"Cloud Security", aud:["CISO/Security","CTO/Engineering"],
+ tags:"cloud security posture cspm misconfiguration compliance",
+ emails:[
+ {type:"Cold intro", subjects:["Visibility across {{Company}}'s cloud environments","One security view for every cloud {{Company}} uses"],
+ body:`Hi {{FirstName}},
+
+As workloads spread across public cloud, private cloud and SaaS, it gets harder to know what is exposed, who has access and whether you'd pass an audit tomorrow.
+
+Progression's cloud security services bring unified controls across environments:
+
+• Posture reviews to find misconfigurations and excessive access
+• Consistent policies across AWS, private cloud and on-prem
+• Continuous monitoring by our 24/7 SOC
+• Reporting that supports compliance and audits
+
+Is cloud security a focus for {{Company}} this year? I'd welcome a 20-minute call.`},
+ {type:"Follow-up", subjects:["Re: Cloud security at {{Company}}","A cloud posture review for {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Following up on cloud security. A posture review is often the quickest win: we check {{Company}}'s cloud accounts for misconfigurations, open storage and risky permissions, then share a prioritised fix list.
+
+Shall I set it up?`}
+ ]},
+
+{id:"data-protection", cat:"security", name:"Data Protection (DLP, DRM, IRM)", aud:["CISO/Security","CFO/COO/Business"],
+ tags:"dlp drm irm data loss prevention dpdp privacy classification",
+ emails:[
+ {type:"Cold intro", subjects:["Keeping {{Company}}'s sensitive data where it belongs","Data protection ahead of DPDP obligations"],
+ body:`Hi {{FirstName}},
+
+Sensitive data now moves through email, cloud drives, USB devices and collaboration tools, and India's DPDP Act raises expectations on how personal data is protected.
+
+Progression helps organisations protect data wherever it goes:
+
+• Data Loss Prevention (DLP) to stop sensitive data leaving through unapproved channels
+• Digital and Information Rights Management (DRM/IRM), so files stay protected even when shared
+• Data discovery and classification
+• Policy design, rollout and ongoing management
+
+Would a short call on how {{Company}} protects sensitive data today be useful?`},
+ {type:"Follow-up", subjects:["Re: Data protection at {{Company}}","Where is {{Company}}'s sensitive data?"],
+ body:`Hi {{FirstName}},
+
+Following up on data protection. Most clients start by answering one question: where is our sensitive data, and who can reach it?
+
+A discovery exercise on a few key systems at {{Company}} gives a clear picture and a practical DLP roadmap. Would you like to explore that?`}
+ ]},
+
+{id:"endpoint", cat:"security", name:"Endpoint Protection", aud:["CISO/Security","CIO/IT Head"],
+ tags:"endpoint edr antivirus laptops ransomware patch",
+ emails:[
+ {type:"Cold intro", subjects:["Protecting every device {{Company}} hands out","Endpoints: still the easiest way in"],
+ body:`Hi {{FirstName}},
+
+Laptops and desktops remain a common entry point for ransomware and phishing, especially with hybrid working and devices that rarely connect to the office network.
+
+Progression's endpoint protection services cover:
+
+• Modern endpoint detection and response (EDR) deployment
+• Policy tuning, so protection doesn't slow users down
+• 24/7 monitoring and response through our SOC
+• Patch and configuration management to close common gaps
+
+Is endpoint security on {{Company}}'s list this year? I'd be happy to set up a short call.`},
+ {type:"Follow-up", subjects:["Re: Endpoint security at {{Company}}","A quick endpoint coverage check"],
+ body:`Hi {{FirstName}},
+
+Following up on endpoint security. We can run a quick assessment of {{Company}}'s endpoint coverage, covering unprotected devices, outdated agents and patch gaps, and share the findings in a 20-minute session.
+
+Would next week work?`}
+ ]},
+
+{id:"siem", cat:"security", name:"Next-Gen SIEM", aud:["CISO/Security"],
+ tags:"siem log management detection correlation false positives",
+ emails:[
+ {type:"Cold intro", subjects:["Making sense of {{Company}}'s security logs","Fewer alerts, better detections"],
+ body:`Hi {{FirstName}},
+
+Traditional SIEMs often cost a lot to run and still leave analysts sorting through noise while real threats get buried.
+
+Progression's Next-Gen SIEM services help security teams detect faster with less effort:
+
+• Central log collection across cloud, network and endpoints
+• Detection rules and analytics tuned to your environment
+• AI-assisted correlation to reduce false positives
+• Optional 24/7 monitoring by our SOC analysts
+
+Whether {{Company}} is replacing an existing SIEM or starting fresh, we can help design the right setup.
+
+Open to a short call to discuss?`},
+ {type:"Follow-up", subjects:["Re: SIEM at {{Company}}","Is {{Company}}'s SIEM catching what matters?"],
+ body:`Hi {{FirstName}},
+
+Following up on SIEM. If {{Company}} already has one, a use-case review can show which detections are working, what's missing and where noise can be cut. If not, we can outline a phased rollout.
+
+Which would be more useful?`}
+ ]},
+
+{id:"ztna-sase", cat:"security", name:"ZTNA & SASE", aud:["CISO/Security","CIO/IT Head"],
+ tags:"zero trust ztna sase zscaler vpn replacement remote access",
+ emails:[
+ {type:"Cold intro", subjects:["Replacing VPNs at {{Company}} with zero trust","Secure access for a hybrid {{Company}}"],
+ body:`Hi {{FirstName}},
+
+VPNs were built for a time when apps lived in the data centre and people worked in the office. Today they often mean slow access for users and broad network access for attackers.
+
+Progression helps organisations move to Zero Trust Network Access and SASE, working with Zscaler and Fortinet:
+
+• Users reach only the apps they need, not the whole network
+• Consistent security for office, remote and branch users
+• Faster, direct-to-cloud access
+• Phased rollout alongside existing VPNs
+
+Is secure remote access a priority for {{Company}} this year? I'd welcome a 20-minute call.`},
+ {type:"Follow-up", subjects:["Re: Zero trust at {{Company}}","A zero trust pilot for {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Following up on zero trust. Many clients start with a pilot for one user group, such as remote staff or third-party vendors, to prove the experience before a wider rollout.
+
+Would a pilot like that be worth discussing for {{Company}}?`}
+ ]},
+
+{id:"encryption-kms", cat:"security", name:"Encryption & Key Management (KMS)", aud:["CISO/Security"],
+ tags:"encryption kms key management byok compliance audit",
+ emails:[
+ {type:"Cold intro", subjects:["Who holds {{Company}}'s encryption keys?","Encryption and key management, simplified"],
+ body:`Hi {{FirstName}},
+
+Regulators and customers now expect data to be encrypted, but managing keys across databases, applications and clouds is where things often get complicated.
+
+Progression helps enterprises put encryption and key management on a solid footing:
+
+• Encryption for data at rest and in transit
+• Central key management, including keys you control in the cloud
+• Policies and audit trails that support compliance
+• Design, deployment and ongoing management
+
+Is this on {{Company}}'s compliance roadmap? A short call would help us understand where you are today.`},
+ {type:"Follow-up", subjects:["Re: Encryption at {{Company}}","What auditors will ask about encryption"],
+ body:`Hi {{FirstName}},
+
+Following up on encryption. A quick review of where {{Company}}'s sensitive data is stored and how keys are managed usually shows the gaps auditors would ask about.
+
+Would you be open to that review?`}
+ ]},
+
+{id:"bas", cat:"security", name:"BAS-as-a-Service (Breach & Attack Simulation)", aud:["CISO/Security"],
+ tags:"breach attack simulation bas red team testing controls validation",
+ emails:[
+ {type:"Cold intro", subjects:["Do {{Company}}'s security controls actually work?","Testing your defences, safely and regularly"],
+ body:`Hi {{FirstName}},
+
+Most organisations have invested in firewalls, endpoint tools and email security, but few can say with confidence how those controls would hold up against a real attack.
+
+Progression's Breach and Attack Simulation as a Service tests this safely and regularly:
+
+• Simulated, harmless attacks across email, web, endpoint and network
+• Clear findings on which controls stop threats and which don't
+• Prioritised fixes mapped to real attacker techniques
+• Repeat testing to show improvement over time
+
+It's a practical way to show leadership and auditors where {{Company}} stands. Would a 20-minute walkthrough be useful?`},
+ {type:"Follow-up", subjects:["Re: Attack simulation for {{Company}}","See what gets past {{Company}}'s defences"],
+ body:`Hi {{FirstName}},
+
+Following up on attack simulation. We can run a scoped first assessment for {{Company}} and share a report showing which simulated attacks were blocked, detected or missed.
+
+Would that be helpful ahead of your next security review?`}
+ ]},
+
+/* ---------------- EMERGING TECHNOLOGIES ---------------- */
+{id:"rpa", cat:"emerging", name:"Robotic Process Automation (RPA)", aud:["CFO/COO/Business","CIO/IT Head"],
+ tags:"rpa bots automation invoice data entry reconciliation",
+ emails:[
+ {type:"Cold intro", subjects:["Taking repetitive work off {{Company}}'s teams","What could {{Company}} automate this quarter?"],
+ body:`Hi {{FirstName}},
+
+Invoice processing, data entry, report preparation and reconciliations still take up hours in many {{Industry}} teams, and errors creep in when people copy data between systems.
+
+Progression's RPA team builds software bots that handle these rule-based tasks:
+
+• Identify high-volume processes ready for automation
+• Build and deploy bots that work with your existing applications
+• Monitor and maintain bots as processes change
+• Measure time saved and accuracy gained
+
+Could a short call to identify two or three automation candidates at {{Company}} be useful?`},
+ {type:"Follow-up", subjects:["Re: Automation at {{Company}}","Pick one process, and we'll size it"],
+ body:`Hi {{FirstName}},
+
+Following up on automation. A simple way to start: pick one process {{Company}}'s team finds tedious, and we'll assess the effort, savings and timeline for automating it.
+
+Which process would you choose?`}
+ ]},
+
+{id:"itpa", cat:"emerging", name:"IT Process Automation", aud:["CIO/IT Head"],
+ tags:"itpa itsm onboarding self-service auto remediation workflow",
+ emails:[
+ {type:"Cold intro", subjects:["Automating {{Company}}'s IT workflows","Fewer manual tickets for {{Company}}'s IT team"],
+ body:`Hi {{FirstName}},
+
+User onboarding, password resets, access requests, patching and routine fixes can take up a large share of an IT team's week.
+
+Progression's IT Process Automation orchestrates these workflows end to end:
+
+• Automated onboarding, offboarding and access provisioning
+• Self-service for common requests
+• Auto-remediation of routine alerts
+• Integration with your ITSM and monitoring tools
+
+Your team spends less time on repetitive tickets and more on projects that move {{Company}} forward.
+
+Open to a short call to see which workflows could be automated first?`},
+ {type:"Follow-up", subjects:["Re: IT automation at {{Company}}","Your top five ticket types"],
+ body:`Hi {{FirstName}},
+
+Following up on IT automation. If you share {{Company}}'s top five ticket categories, we can show which could be automated and roughly how many hours that would save each month.
+
+Would that be useful?`}
+ ]},
+
+{id:"ai-ml", cat:"emerging", name:"AI/ML Solutions", aud:["CTO/Engineering","CIO/IT Head","CFO/COO/Business"],
+ tags:"ai ml machine learning forecasting models use case",
+ emails:[
+ {type:"Cold intro", subjects:["Practical AI for {{Company}}","Moving {{Company}}'s AI ideas past the pilot"],
+ body:`Hi {{FirstName}},
+
+Most leadership teams have a list of AI ideas. The harder part is picking the ones with clear value and getting them into production on reliable, secure infrastructure.
+
+Progression helps enterprises do that:
+
+• Identify use cases with measurable outcomes, such as forecasting, quality inspection or document processing
+• Build and deploy AI/ML models integrated with your systems
+• Provide the compute, data and security foundations to run them
+• Monitor and improve models over time
+
+Would a short call on where AI could make a difference at {{Company}} be useful?`},
+ {type:"Follow-up", subjects:["Re: AI at {{Company}}","A short AI use-case workshop"],
+ body:`Hi {{FirstName}},
+
+Following up on AI/ML. We run short use-case workshops with business and IT teams to shortlist two or three ideas with clear value and feasibility.
+
+Would that be worth exploring for {{Company}}?`}
+ ]},
+
+{id:"mft", cat:"emerging", name:"Managed File Transfer (MFT)", aud:["CIO/IT Head"],
+ tags:"mft sftp ftp file transfer partners banks audit",
+ emails:[
+ {type:"Cold intro", subjects:["Secure file exchange for {{Company}}","Replacing FTP scripts and email attachments"],
+ body:`Hi {{FirstName}},
+
+Many organisations still exchange files with partners, banks and plants through FTP scripts, shared drives and email attachments. They work, until a transfer fails silently or an auditor asks for a trail.
+
+Progression's Managed File Transfer solutions make file movement secure, reliable and compliant:
+
+• Encrypted transfers between internal systems, partners and cloud
+• Automated workflows, retries and alerts
+• Full audit trails for compliance
+• Central visibility of every transfer
+
+Would a quick call to review how {{Company}} moves files today be useful?`},
+ {type:"Follow-up", subjects:["Re: File transfers at {{Company}}","Mapping {{Company}}'s file flows"],
+ body:`Hi {{FirstName}},
+
+Following up on file transfers. If you share the key partners or systems {{Company}} exchanges files with, we'll outline how they'd move to a managed, audited setup and what effort that involves.
+
+Shall we set up 15 minutes?`}
+ ]},
+
+/* ---------------- SERVICE PORTFOLIOS ---------------- */
+{id:"rimm", cat:"portfolio", name:"Remote Infrastructure Monitoring & Management", aud:["CIO/IT Head"],
+ tags:"rimm monitoring noc alerting remediation uptime edge",
+ emails:[
+ {type:"Cold intro", subjects:["Catching problems before {{Company}}'s users do","24/7 eyes on {{Company}}'s infrastructure"],
+ body:`Hi {{FirstName}},
+
+Most outages give early warning signs: a disk filling up, a link degrading, a service slowing down. The challenge is having someone watching around the clock.
+
+Progression's Remote Infrastructure Monitoring & Management covers servers, networks, cloud and edge systems:
+
+• Asset discovery and dependency mapping
+• Real-time monitoring with AI-driven anomaly detection
+• Prioritised alerting and automated escalation
+• Automated remediation and performance tuning by our NOC
+
+Your team keeps control of changes and decisions; we handle the watching.
+
+Would a short call to discuss {{Company}}'s monitoring setup be useful?`},
+ {type:"Follow-up", subjects:["Re: Monitoring at {{Company}}","How does {{Company}} hear about issues after hours?"],
+ body:`Hi {{FirstName}},
+
+Following up on infrastructure monitoring. Quick question: how does {{Company}}'s team find out about issues after hours today?
+
+If there's a gap, we can propose a monitoring scope and onboarding plan. Can I share a sample monthly report so you can see what you'd receive?`}
+ ]},
+
+{id:"draas", cat:"portfolio", name:"DR-as-a-Service", aud:["CIO/IT Head","CISO/Security","CFO/COO/Business"],
+ tags:"disaster recovery draas failover rto rpo business continuity",
+ emails:[
+ {type:"Cold intro", subjects:["If {{Company}}'s primary site went down today…","Tested disaster recovery for {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Many companies have a DR plan on paper, but few test it regularly, and recovery often takes longer than the business expects.
+
+Progression's Disaster Recovery-as-a-Service gives {{Company}} managed, tested recovery:
+
+• Recovery architecture designed around your RTO and RPO targets
+• Automated failover and failback for critical workloads
+• Encrypted replication to our Tier-III+ data centres
+• Regular DR drills in an isolated environment, so production keeps running
+
+We implemented DRaaS for a pharma client within two days.
+
+Would a short call to review {{Company}}'s recovery readiness be useful?`},
+ {type:"Follow-up", subjects:["Re: DR at {{Company}}","When was {{Company}}'s last DR test?"],
+ body:`Hi {{FirstName}},
+
+Following up on disaster recovery. Two questions usually reveal the gap: when was {{Company}}'s last full DR test, and how long did recovery actually take?
+
+If either answer is uncertain, we can run a DR readiness review and share a practical plan. Worth a 20-minute call?`}
+ ]},
+
+{id:"backup", cat:"portfolio", name:"Backup & Recovery (BaaS)", aud:["CIO/IT Head","CISO/Security"],
+ tags:"backup baas immutable ransomware restore",
+ emails:[
+ {type:"Cold intro", subjects:["Backups ransomware can't touch","Is {{Company}}'s backup immutable?"],
+ body:`Hi {{FirstName}},
+
+Backups are often the last line of defence against ransomware, which is why attackers increasingly go after them first.
+
+Progression's Backup as a Service gives {{Company}} protected, recoverable data without the infrastructure overhead:
+
+• Immutable backups that can't be altered or deleted
+• Cloud, on-prem or hybrid options
+• Continuous backup monitoring and alerting
+• Subscription pricing, with no hardware to buy or maintain
+
+Would a 15-minute call to review your current backup setup be useful?`},
+ {type:"Follow-up", subjects:["Re: Backup at {{Company}}","How long would a full restore take?"],
+ body:`Hi {{FirstName}},
+
+Following up on backup. A quick test we suggest: pick a critical server and ask how long a full restore would take, and when that was last tried.
+
+If the answer is unclear, we can run a backup health check for {{Company}} and share the findings. Interested?`}
+ ]},
+
+/* ---------------- AI AGENTS ---------------- */
+{id:"ai-agents", cat:"ai", name:"AI Agents (AI Workforce)", aud:["CFO/COO/Business","CIO/IT Head"],
+ tags:"ai agents autonomous hr procurement finance support sales",
+ emails:[
+ {type:"Cold intro", subjects:["An AI workforce for {{Company}}'s back office","AI agents that work 24/7 across HR, finance and support"],
+ body:`Hi {{FirstName}},
+
+Teams in HR, procurement, finance and support spend much of their day on repeatable work: answering the same queries, chasing approvals and matching documents.
+
+Progression's AI Agents are autonomous digital workers that take on these tasks around the clock, across:
+
+• HR and employee queries
+• Procurement and finance processes
+• Sales and customer support
+• Your existing systems, with security and governance built in
+
+You can see more at ai.progression.com.
+
+Would a short demo of how this could work for {{Company}} be useful?`},
+ {type:"Follow-up", subjects:["Re: AI agents for {{Company}}","One process, one agent, one demo"],
+ body:`Hi {{FirstName}},
+
+Following up on AI agents. The best starting point is usually one high-volume process, such as employee queries or invoice follow-ups.
+
+If you name one at {{Company}}, we'll show how an agent would handle it in a short demo. Which process would you pick?`}
+ ]},
+
+/* ---------------- NEON CLOUD ---------------- */
+{id:"neon-cloud", cat:"neon", name:"Neon Cloud (India Sovereign Cloud)", aud:["CTO/Engineering","CIO/IT Head","CFO/COO/Business"],
+ tags:"neon cloud sovereign india kubernetes vm hyperscaler alternative lock-in",
+ emails:[
+ {type:"Cold intro", subjects:["An Indian cloud without lock-in or bill shock","Cloud hosted in India, for {{Company}}"],
+ body:`Hi {{FirstName}},
+
+Hyperscalers are powerful, but many Indian businesses are rethinking unpredictable bills, egress charges and critical data sitting outside their control.
+
+Neon Cloud, from the Progression group, is a cloud platform built in India for Indian businesses:
+
+• Virtual machines, Kubernetes, block and object storage, VPC, firewall and load balancing
+• Hosted in our Gurgaon data centre, keeping data in India
+• Transparent pricing with no lock-in or hidden costs
+• Backed by Progression's three decades of enterprise IT experience
+
+Would {{Company}} be open to a short call, or a trial workload, to compare Neon Cloud with your current provider?`},
+ {type:"Follow-up", subjects:["Re: Neon Cloud for {{Company}}","What would {{Company}}'s cloud bill look like on Neon?"],
+ body:`Hi {{FirstName}},
+
+Following up on Neon Cloud. A simple way to compare: share {{Company}}'s current monthly cloud bill or a rough resource list, and we'll show what the same setup would cost on Neon Cloud, along with the migration effort.
+
+Would that be useful?`}
+ ]},
+
+/* ---------------- UNIVERSAL ---------------- */
+{id:"u-last-touch", cat:"universal", name:"Last touch (break-up email)", aud:["All"], universal:true,
+ tags:"breakup final close the loop sequence",
+ emails:[
+ {type:"Last touch", subjects:["Should I close the loop?","Last note from me, {{FirstName}}"],
+ body:`Hi {{FirstName}},
+
+I've reached out a few times about {{Solution}} and haven't heard back, which usually means the timing isn't right or it isn't a priority right now. Both are completely fine.
+
+I'll close the loop for now. If things change, just reply to this email and I'll pick it up from there.
+
+Wishing you and the {{Company}} team a great quarter.`}
+ ]},
+
+{id:"u-post-event", cat:"universal", name:"Post-event follow-up", aud:["All"], universal:true,
+ tags:"event conference trade show booth webinar",
+ emails:[
+ {type:"Post-event", subjects:["Great meeting you at {{EventName}}","Following up from {{EventName}}"],
+ body:`Hi {{FirstName}},
+
+It was good to connect at {{EventName}}. Thank you for taking the time to stop by and chat.
+
+You mentioned {{Company}} is looking at {{Solution}}. Progression has helped enterprises with this kind of work for three decades, and I think a focused conversation with one of our specialists would be worthwhile.
+
+Would a 20-minute call next week work? I'm happy to fit around your schedule.`}
+ ]},
+
+{id:"u-referral", cat:"universal", name:"Find the right person (referral ask)", aud:["All"], universal:true,
+ tags:"referral wrong person redirect",
+ emails:[
+ {type:"Referral ask", subjects:["Right person at {{Company}}?","Quick question, {{FirstName}}"],
+ body:`Hi {{FirstName}},
+
+I'm reaching out about {{Solution}} at {{Company}}, but I'm not sure you're the right person to speak with.
+
+Could you point me to the colleague who looks after this area? I'd be grateful, and I'll keep my note short and relevant.
+
+Thank you in advance.`}
+ ]},
+
+{id:"u-reengage", cat:"universal", name:"Re-engage a dormant lead", aud:["All"], universal:true,
+ tags:"re-engage dormant old lead nurture check in",
+ emails:[
+ {type:"Re-engagement", subjects:["It's been a while, {{FirstName}}","Picking up where we left off"],
+ body:`Hi {{FirstName}},
+
+We spoke some time ago about {{Solution}} for {{Company}}, and I wanted to check in.
+
+Since then, we've added new capabilities across cloud, cybersecurity, managed IT and AI. If your priorities have shifted, I'd be glad to hear what's on your agenda now and share anything relevant.
+
+Would a quick 15-minute catch-up be useful?`}
+ ]},
+
+{id:"u-meeting-confirm", cat:"universal", name:"Meeting confirmation & agenda", aud:["All"], universal:true,
+ tags:"meeting confirmation agenda call invite",
+ emails:[
+ {type:"Meeting confirmation", subjects:["Confirmed: our call on {{MeetingDate}}","Agenda for our call on {{MeetingDate}}"],
+ body:`Hi {{FirstName}},
+
+Thank you for making time to speak with us. Confirming our call on {{MeetingDate}}.
+
+To make the most of it, we'll cover:
+
+• Your current setup and priorities around {{Solution}}
+• How Progression has approached similar challenges
+• Possible next steps, if there's a fit
+
+If anyone else from {{Company}} should join, please feel free to forward the invite. Looking forward to it.`}
+ ]},
+
+{id:"u-recap", cat:"universal", name:"Post-meeting recap & next steps", aud:["All"], universal:true,
+ tags:"recap summary next steps minutes after call",
+ emails:[
+ {type:"Meeting recap", subjects:["Recap and next steps: {{Company}} and Progression","Thank you, and next steps"],
+ body:`Hi {{FirstName}},
+
+Thank you for your time today. A quick recap of what we discussed:
+
+• Current situation: [add key points]
+• Priorities: [add key points]
+• Agreed next step: [assessment / proposal / demo]
+
+I'll send across [document or proposal] by [date]. Please let me know if I've missed anything, or if others at {{Company}} should be included.`}
+ ]},
+
+{id:"u-cross-sell", cat:"universal", name:"Existing customer: cross-sell", aud:["All"], universal:true,
+ tags:"existing customer upsell cross-sell account expansion",
+ emails:[
+ {type:"Cross-sell", subjects:["Extending our work with {{Company}}","An idea for {{Company}}, based on what we already run"],
+ body:`Hi {{FirstName}},
+
+Thank you for continuing to trust Progression with {{Company}}'s IT. As we review how things are running, one area came up where we could help further: {{Solution}}.
+
+Because our team already knows your environment, we can assess this quickly and with minimal disruption to your team.
+
+Would you be open to a short conversation with our specialist? I'll keep it focused and practical.`}
+ ]},
+
+{id:"u-qbr", cat:"universal", name:"Existing customer: service review invite", aud:["All"], universal:true,
+ tags:"qbr quarterly review service review sla account",
+ emails:[
+ {type:"Service review", subjects:["Scheduling {{Company}}'s quarterly service review","Quarterly review: {{Company}} and Progression"],
+ body:`Hi {{FirstName}},
+
+As we close the quarter, I'd like to set up a service review for {{Company}}. We'll cover:
+
+• SLA performance and key incidents
+• Improvements made and pending actions
+• Upcoming changes or projects on your side
+• Recommendations from our team
+
+It usually takes about 45 minutes. Could you share a couple of suitable slots over the next two weeks?`}
+ ]},
+
+{id:"u-content-share", cat:"universal", name:"Value-add: share a resource", aud:["All"], universal:true,
+ tags:"content share case study blog newsletter nurture",
+ emails:[
+ {type:"Resource share", subjects:["Thought this might be useful, {{FirstName}}","Worth a read for {{Company}}'s IT team"],
+ body:`Hi {{FirstName}},
+
+I came across this and thought of {{Company}}: {{ResourceLink}}
+
+It covers how {{Industry}} organisations are approaching {{Solution}}, with a few practical takeaways for IT leaders.
+
+No ask here. If any of it is relevant to what your team is working on, I'm happy to set up a conversation with one of our specialists.`}
+ ]}
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const store = {
+  get(k,d){try{const v=localStorage.getItem("prog-email-"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("prog-email-"+k,JSON.stringify(v))}catch(e){}}
+};
+const S = {
+  cat:"all", q:"", aud:"all", etype:"all",
+  fill: store.get("fill",true), sig: store.get("sig",true),
+  vals: store.get("vals",{}),
+  tab:{}, subj:{}
+};
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const val = k => (S.fill && S.vals[k] && S.vals[k].trim()) ? S.vals[k].trim() : null;
+function fillText(t){ return t.replace(/\{\{(\w+)\}\}/g,(m,k)=> val(k) ?? "["+k+"]"); }
+function fillHTML(t){
+  return esc(t).replace(/\{\{(\w+)\}\}/g,(m,k)=>{
+    const v=val(k);
+    return v ? `<mark class="ph filled">${esc(v)}</mark>` : `<mark class="ph">${k}</mark>`;
+  });
+}
+const words = t => t.replace(/\{\{\w+\}\}/g,"x").replace(/[•\-–]/g," ").split(/\s+/).filter(Boolean).length;
+const catName = id => (CATS.find(c=>c.id===id)||{}).name||id;
+
+function current(t){
+  const ei = Math.min(S.tab[t.id]||0, t.emails.length-1);
+  const e = t.emails[ei];
+  const si = Math.min(S.subj[t.id+"-"+ei]||0, e.subjects.length-1);
+  return {e, ei, si, subject:e.subjects[si]};
+}
+function fullBody(e){ return S.sig ? e.body + "\n\n" + SIGNATURE : e.body; }
+
+/* =========================================================
+   FILTERING
+   ========================================================= */
+function matches(t){
+  if(S.cat!=="all" && t.cat!==S.cat) return false;
+  if(S.aud!=="all" && !(t.aud.includes(S.aud) || t.aud.includes("All"))) return false;
+  if(S.etype!=="all" && !t.emails.some(e=>e.type===S.etype)) return false;
+  if(S.q){
+    const hay=(t.name+" "+t.tags+" "+catName(t.cat)+" "+t.aud.join(" ")+" "+t.emails.map(e=>e.body+" "+e.subjects.join(" ")).join(" ")).toLowerCase();
+    return S.q.toLowerCase().split(/\s+/).every(w=>hay.includes(w));
+  }
+  return true;
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function renderSide(){
+  const count = id => T.filter(t=>id==="all"||t.cat===id).reduce((n,t)=>n+t.emails.length,0);
+  let h = `<h4>Browse</h4><button data-cat="all" class="${S.cat==="all"?"active":""}">All templates <span class="count">${count("all")}</span></button>`;
+  h += `<h4 style="margin-top:14px">Solutions</h4>`;
+  CATS.forEach(c=>{
+    if(c.id==="universal") h += `<h4 style="margin-top:14px">Sequences &amp; accounts</h4>`;
+    h += `<button data-cat="${c.id}" class="${S.cat===c.id?"active":""}">${c.name} <span class="count">${count(c.id)}</span></button>`;
+  });
+  h += `<div class="hint"><b>Tip:</b> click <b>Personalise</b> to add the prospect's name, company and your signature once. Every template fills in automatically.</div>`;
+  $("#side").innerHTML = h;
+}
+
+function renderGrid(){
+  const list = T.filter(matches);
+  const n = list.reduce((a,t)=>a+t.emails.length,0);
+  $("#title").textContent = S.cat==="all" ? "All templates" : catName(S.cat);
+  $("#sub").textContent = `${list.length} ${list.length===1?"solution":"solutions"} · ${n} emails · every email under 150 words`;
+  if(!list.length){ $("#grid").innerHTML = `<div class="empty">No templates match your filters. Try a different search or category.</div>`; return; }
+
+  $("#grid").innerHTML = list.map(t=>{
+    if(S.etype!=="all"){ const i=t.emails.findIndex(e=>e.type===S.etype); if(i>=0) S.tab[t.id]=i; }
+    const {e,ei,si} = current(t);
+    const wc = words(e.body);
+    const tabs = t.emails.length>1 ? `<div class="tabs">${t.emails.map((x,i)=>`<button class="tab ${i===ei?"on":""}" data-tab="${t.id}" data-i="${i}">${i+1}. ${x.type}</button>`).join("")}</div>` : `<div class="tabs"><span class="tab on">${e.type}</span></div>`;
+    const subs = e.subjects.map((s,i)=>`<label class="subj ${i===si?"on":""}"><input type="radio" name="s-${t.id}" data-subj="${t.id}" data-ei="${ei}" data-i="${i}" ${i===si?"checked":""}><span>${fillHTML(s)}</span></label>`).join("");
+    const sig = S.sig ? `\n\n<span class="sig">${fillHTML(SIGNATURE)}</span>` : "";
+    return `<article class="card" id="${t.id}">
+      <div class="chead">
+        <div class="top">
+          <h3>${t.name}</h3>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="chip">${catName(t.cat)}</span>
+            <button class="link" title="Copy link to this template" data-share="${t.id}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
+          </div>
+        </div>
+        <div class="persona">Best for: <b>${t.aud.join(" · ").replace("All","Any audience")}</b></div>
+        ${tabs}
+      </div>
+      <div class="cbody">
+        <div>
+          <div class="label"><span>Subject line options</span></div>
+          <div class="subjects">${subs}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;flex:1">
+          <div class="label"><span>Email</span></div>
+          <div class="email">${fillHTML(e.body)}${sig}</div>
+        </div>
+      </div>
+      <div class="cfoot">
+        <span class="wc"><span class="dot ${wc>150?"warn":""}"></span>${wc} words</span>
+        <div class="actions">
+          <button class="btn sm" data-copy="subject" data-id="${t.id}">Copy subject</button>
+          <button class="btn sm" data-copy="body" data-id="${t.id}">Copy email</button>
+          <button class="btn sm primary" data-mail="${t.id}" title="Opens your default email app with this draft">Open in email</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function renderFields(){
+  let h = `<p class="note">Fill in what you know. Every template updates instantly. Your details are saved only in this browser on this device.</p>`;
+  let g = "";
+  FIELDS.forEach(f=>{
+    if(f.group!==g){ g=f.group; h+=`<h4>${g}</h4>`; }
+    h += `<div class="field"><label for="f-${f.key}">${f.label} <code>{{${f.key}}}</code></label>
+      <input id="f-${f.key}" data-key="${f.key}" placeholder="${esc(f.ph)}" value="${esc(S.vals[f.key]||"")}" ${f.list?'list="sol-list"':""}></div>`;
+  });
+  h += `<datalist id="sol-list">${T.filter(t=>!t.universal).map(t=>`<option value="${esc(t.name)}">`).join("")}</datalist>`;
+  $("#fields").innerHTML = h;
+}
+
+function renderAud(){
+  const set=[...new Set(T.flatMap(t=>t.aud).filter(a=>a!=="All"))].sort();
+  $("#aud").innerHTML = `<option value="all">All audiences</option>`+set.map(a=>`<option value="${a}">${a}</option>`).join("");
+}
+
+function render(){ renderSide(); renderGrid(); }
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),1800); }
+async function copy(text,msg){
+  try{ await navigator.clipboard.writeText(text); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy")}catch(_){} ta.remove(); }
+  toast(msg);
+}
+function unfilledWarn(text){ const m=text.match(/\[(FirstName|Company|Industry|Solution|EventName|MeetingDate|ResourceLink|SenderName|SenderTitle|SenderPhone)\]/g); return m ? " · fill "+[...new Set(m)].join(", ") : ""; }
+
+document.addEventListener("click", ev=>{
+  const b = ev.target.closest("button, input[type=radio]"); if(!b) return;
+  if(b.dataset.cat){ S.cat=b.dataset.cat; render(); window.scrollTo({top:0}); return; }
+  if(b.dataset.tab){ S.tab[b.dataset.tab]=+b.dataset.i; renderGrid(); return; }
+  if(b.dataset.subj){ S.subj[b.dataset.subj+"-"+b.dataset.ei]=+b.dataset.i; renderGrid(); return; }
+  if(b.dataset.share){
+    const url = location.href.split("#")[0]+"#"+b.dataset.share;
+    copy(url,"Link to this template copied"); return;
+  }
+  if(b.dataset.copy){
+    const t=T.find(x=>x.id===b.dataset.id); const c=current(t);
+    if(b.dataset.copy==="subject"){ const s=fillText(c.subject); copy(s,"Subject copied"+unfilledWarn(s)); }
+    else { const s=fillText(fullBody(c.e)); copy(s,"Email copied"+unfilledWarn(s)); }
+    return;
+  }
+  if(b.dataset.mail){
+    const t=T.find(x=>x.id===b.dataset.mail); const c=current(t);
+    location.href = "mailto:?subject="+encodeURIComponent(fillText(c.subject))+"&body="+encodeURIComponent(fillText(fullBody(c.e)));
+    return;
+  }
+});
+
+$("#q").addEventListener("input", e=>{ S.q=e.target.value.trim(); renderGrid(); });
+$("#aud").addEventListener("change", e=>{ S.aud=e.target.value; renderGrid(); });
+$("#etype").addEventListener("change", e=>{ S.etype=e.target.value; renderGrid(); });
+$("#fillT").addEventListener("change", e=>{ S.fill=e.target.checked; store.set("fill",S.fill); renderGrid(); });
+$("#sigT").addEventListener("change", e=>{ S.sig=e.target.checked; store.set("sig",S.sig); renderGrid(); });
+
+const openD = ()=>{ $("#drawer").classList.add("open"); $("#scrim").classList.add("open"); setTimeout(()=>{const i=$("#f-FirstName"); i&&i.focus()},200); };
+const closeD = ()=>{ $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); };
+$("#openP").onclick=openD; $("#closeP").onclick=closeD; $("#doneP").onclick=closeD; $("#scrim").onclick=closeD;
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeD(); if(e.key==="/" && document.activeElement.tagName!=="INPUT"){ e.preventDefault(); $("#q").focus(); } });
+$("#fields").addEventListener("input", e=>{
+  const k=e.target.dataset.key; if(!k) return;
+  S.vals[k]=e.target.value; store.set("vals",S.vals); renderGrid();
+});
+$("#clearProspect").onclick=()=>{
+  FIELDS.filter(f=>!f.keep).forEach(f=>delete S.vals[f.key]);
+  store.set("vals",S.vals); renderFields(); renderGrid(); toast("Prospect fields cleared");
+};
+
+/* init */
+$("#fillT").checked=S.fill; $("#sigT").checked=S.sig;
+renderAud(); renderFields(); render();
+if(location.hash){ const el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),50); }
+</script>
+</body>
+</html>
